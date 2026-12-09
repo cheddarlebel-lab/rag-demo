@@ -185,7 +185,7 @@ Mount `site/` and `eval/` when you want to keep exported files. On Linux, add `-
 `ClaudeLLM` uses the official `anthropic` SDK with structured outputs (`output_config.format` set to the pipeline's JSON schema). It treats `stop_reason: "refusal"`, `"max_tokens"` (truncation), a missing text block and invalid JSON as errors with clear messages. Its output then goes through the same schema validation and citation checks as the local model's.
 
 ```bash
-pip install -r requirements-claude.txt
+pip install --require-hashes -r requirements-claude.lock
 export ANTHROPIC_API_KEY=...
 RAG_LLM=claude RAG_CLAUDE_MODEL=claude-opus-5-5 python -m rag_demo ask "How do I stream a large response?"
 RAG_LLM=claude RAG_CLAUDE_MODEL=claude-opus-5-5 python -m rag_demo anythingllm ask "..."   # AnythingLLM sources → Claude
