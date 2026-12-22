@@ -2,3 +2,8 @@
 # not been exercised against the live API with this (or any) SDK version.
 -r requirements.txt
 anthropic==1.11.0
+# Floors for transitive HTTP deps (fixed advisories in 2.10.0).
+httpx2>=2.10.0
+httpcore2>=2.10.0
+# Fully resolved, hash-pinned lock: requirements-claude.lock
+# Regenerate: uv pip compile requirements-claude.txt --universal --generate-hashes --python-version 3.12 -o requirements-claude.lock
